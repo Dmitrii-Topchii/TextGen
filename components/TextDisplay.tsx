@@ -6,6 +6,11 @@ interface TextDisplayProps {
   style: TextStyle;
 }
 
+/**
+ * Returns the CSS classes for a given text style.
+ * @param {TextStyle} style - The text style.
+ * @returns {string} The CSS classes for the style.
+ */
 const getStyleClasses = (style: TextStyle): string => {
   const baseClasses = "text-4xl md:text-6xl lg:text-7xl font-bold break-words transition-all duration-500";
   
@@ -23,6 +28,14 @@ const getStyleClasses = (style: TextStyle): string => {
   }
 };
 
+/**
+ * A component that displays text with a glitch effect.
+ * The effect is created by layering two text shadows in opposite directions.
+ * @param {object} props - The component props.
+ * @param {string} props.text - The text to display.
+ * @param {string} props.className - The CSS classes to apply to the component.
+ * @returns {React.ReactElement} The rendered glitch text component.
+ */
 const GlitchText: React.FC<{ text: string, className: string }> = ({ text, className }) => (
   <div 
     className={className} 
@@ -43,7 +56,13 @@ const GlitchText: React.FC<{ text: string, className: string }> = ({ text, class
   </div>
 );
 
-
+/**
+ * A component that displays text with a selected style.
+ * @param {object} props - The component props.
+ * @param {string} props.text - The text to display.
+ * @param {TextStyle} props.style - The style to apply to the text.
+ * @returns {React.ReactElement} The rendered text display component.
+ */
 export const TextDisplay: React.FC<TextDisplayProps> = ({ text, style }) => {
   const displayText = text.trim() === '' ? 'Your weird text will appear here.' : text;
 

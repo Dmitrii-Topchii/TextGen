@@ -6,6 +6,12 @@ import { TextInput } from './components/TextInput';
 import { TextDisplay } from './components/TextDisplay';
 import { TextStyle } from './types';
 
+/**
+ * The main application component.
+ * It manages the state for the text and the active text style,
+ * and integrates the Header, TextInput, Controls, TextDisplay, and Footer components.
+ * @returns {React.ReactElement} The rendered application.
+ */
 const App: React.FC = () => {
   const [text, setText] = useState<string>('Hello World');
   const [activeStyle, setActiveStyle] = useState<TextStyle>(TextStyle.PSYCHEDELIC);

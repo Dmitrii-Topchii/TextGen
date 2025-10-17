@@ -9,6 +9,14 @@ interface ImageDisplayProps {
   isLoading: boolean;
 }
 
+/**
+ * A panel for displaying an image with a title.
+ * @param {object} props - The component props.
+ * @param {string} props.title - The title of the image panel.
+ * @param {string | null} props.imageUrl - The URL of the image to display.
+ * @param {React.ReactNode} [props.children] - Children to display when there is no image. This is used to display content in the panel when no image is available.
+ * @returns {React.ReactElement} The rendered image panel.
+ */
 const ImagePanel: React.FC<{ title: string; imageUrl: string | null; children?: React.ReactNode }> = ({ title, imageUrl, children }) => (
   <div className="w-full md:w-1/2 p-2 flex flex-col items-center">
     <h3 className="text-lg font-semibold text-gray-400 mb-3">{title}</h3>
@@ -20,6 +28,14 @@ const ImagePanel: React.FC<{ title: string; imageUrl: string | null; children?: 
   </div>
 );
 
+/**
+ * A component for displaying the original and processed images.
+ * @param {object} props - The component props.
+ * @param {string | null} props.originalUrl - The URL of the original image.
+ * @param {string | null} props.processedUrl - The URL of the processed image.
+ * @param {boolean} props.isLoading - Whether the processed image is currently loading.
+ * @returns {React.ReactElement} The rendered image display component.
+ */
 export const ImageDisplay: React.FC<ImageDisplayProps> = ({ originalUrl, processedUrl, isLoading }) => {
   return (
     <div className="flex flex-col md:flex-row gap-4 mb-8">

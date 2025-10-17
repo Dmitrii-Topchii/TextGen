@@ -1,6 +1,10 @@
 import React from 'react';
 import { TextIcon } from './Icons';
 
+/**
+ * A header component that displays the application title and an icon.
+ * @returns {React.ReactElement} The rendered header.
+ */
 export const Header: React.FC = () => {
   return (
     <header className="bg-gray-900/50 backdrop-blur-sm p-4 border-b border-gray-700/50 sticky top-0 z-20">

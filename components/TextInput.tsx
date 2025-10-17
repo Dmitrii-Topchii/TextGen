@@ -5,6 +5,13 @@ interface TextInputProps {
   onTextChange: (text: string) => void;
 }
 
+/**
+ * A component for capturing user text input.
+ * @param {object} props - The component props.
+ * @param {string} props.text - The current text value.
+ * @param {(text: string) => void} props.onTextChange - The function to call when the text changes.
+ * @returns {React.ReactElement} The rendered text input component.
+ */
 export const TextInput: React.FC<TextInputProps> = ({ text, onTextChange }) => {
   return (
     <div className="w-full">

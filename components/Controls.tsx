@@ -7,6 +7,14 @@ interface ControlsProps {
   onStyleChange: (style: TextStyle) => void;
 }
 
+/**
+ * An array of style objects, each defining a text style option.
+ * @type {{id: TextStyle, label: string, icon: React.FC, className: string}[]}
+ * @property {TextStyle} id - The unique identifier for the style.
+ * @property {string} label - The display name of the style.
+ * @property {React.FC} icon - The icon component for the style.
+ * @property {string} className - The CSS classes for the style's button.
+ */
 const styles: { id: TextStyle; label: string; icon: React.FC; className: string }[] = [
   { id: TextStyle.PSYCHEDELIC, label: 'Psychedelic', icon: PsychedelicIcon, className: 'from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 focus:ring-indigo-400' },
   { id: TextStyle.HERBAL_HAZE, label: 'Herbal Haze', icon: HerbalIcon, className: 'from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 focus:ring-emerald-400' },
@@ -14,6 +22,13 @@ const styles: { id: TextStyle; label: string; icon: React.FC; className: string 
   { id: TextStyle.NEON_GLOW, label: 'Neon Glow', icon: NeonIcon, className: 'from-pink-600 to-fuchsia-600 hover:from-pink-500 hover:to-fuchsia-500 focus:ring-fuchsia-400' },
 ];
 
+/**
+ * A component that provides controls for changing the text style.
+ * @param {object} props - The component props.
+ * @param {TextStyle} props.activeStyle - The currently active text style.
+ * @param {(style: TextStyle) => void} props.onStyleChange - The function to call when a new style is selected.
+ * @returns {React.ReactElement} The rendered controls component.
+ */
 export const Controls: React.FC<ControlsProps> = ({ activeStyle, onStyleChange }) => {
   const baseClasses = "flex items-center justify-center w-full text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 transform hover:-translate-y-1 shadow-lg";
   const activeClasses = "ring-2 ring-offset-2 ring-offset-gray-900 scale-105";

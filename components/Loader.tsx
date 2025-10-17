@@ -1,6 +1,10 @@
 
 import React from 'react';
 
+/**
+ * A component that displays a loading spinner and a message.
+ * @returns {React.ReactElement} The rendered loader component.
+ */
 export const Loader: React.FC = () => {
   return (
     <div className="absolute inset-0 bg-gray-900/50 backdrop-blur-sm flex flex-col items-center justify-center z-10">
